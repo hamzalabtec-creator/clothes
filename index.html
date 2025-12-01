@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Bismillah Boutique — Women's Wear & Creams</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --primary:#1e6ff2;
+      --accent1:#ff6a9e;
+      --accent2:#ffd8b5;
+      --muted:#f5f7fb;
+      --card-shadow: 0 8px 24px rgba(16,24,40,0.08);
+      --radius:12px;
+      --max-width:1200px;
+    }
+    *{box-sizing:border-box;margin:0;padding:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial}
+    body{background: #fff; color:#111; -webkit-font-smoothing:antialiased;}
+    .container{width:92%;max-width:var(--max-width);margin:0 auto}
+
+    /* Header */
+    header.site-header{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid #eef2f7}
+    .header-inner{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+    .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:#111}
+    .brand .logo{width:42px;height:42px;border-radius:10px;background:linear-gradient(135deg,var(--primary),#7bdff6);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700}
+    .brand h1{font-size:1.1rem;font-weight:700}
+    nav.nav{display:flex;gap:18px;align-items:center}
+    nav.nav a{color:#111;text-decoration:none;font-weight:600;padding:8px 12px;border-radius:8px}
+    nav.nav a.cta{background:linear-gradient(90deg,var(--primary),#4cc9f0);color:#fff}
+    .search{display:flex;align-items:center;gap:8px;border:1px solid #eef2f7;padding:8px 10px;border-radius:10px}
+    .search input{border:0;outline:none;background:transparent;width:220px}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:40px;align-items:center;padding:48px 0}
+    .hero-left{padding-right:10px}
+    .kicker{color:var(--primary);font-weight:700;margin-bottom:12px}
+    .hero-left h2{font-size:2rem;line-height:1.05;margin-bottom:14px}
+    .hero-left p.lead{color:#556; margin-bottom:18px}
+    .hero-cta{display:flex;gap:12px}
+    .btn{padding:12px 18px;border-radius:10px;text-decoration:none;font-weight:700}
+    .btn.primary{background:linear-gradient(90deg,var(--primary),#4cc9f0);color:#fff}
+    .btn.ghost{background:transparent;border:1px solid #e6eefc;color:var(--primary)}
+
+    .hero-right{background:linear-gradient(180deg,#fff,#fff);border-radius:16px;box-shadow:var(--card-shadow);padding:18px}
+    .hero-right .feature{display:flex;gap:12px;align-items:center}
+    .hero-right img{width:72px;height:72px;border-radius:10px;object-fit:cover}
+    .hero-right .meta{font-weight:600}
+
+    /* Categories */
+    .categories{display:flex;gap:12px;margin:24px 0}
+    .cat{background:linear-gradient(90deg,var(--accent2),#fff);padding:12px 16px;border-radius:10px;box-shadow:var(--card-shadow);cursor:pointer}
+
+    /* Products grid */
+    .products{margin:30px 0}
+    .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+    .card{background:#fff;border-radius:14px;padding:14px;box-shadow:var(--card-shadow);display:flex;flex-direction:column;gap:12px}
+    .product-media{height:260px;border-radius:10px;overflow:hidden;background:#f7f9fc;display:flex;align-items:center;justify-content:center}
+    .product-media img{width:100%;height:100%;object-fit:cover}
+    .product-title{font-weight:700}
+    .product-sub{color:#667;text-transform:capitalize;font-size:0.9rem}
+    .price-row{display:flex;align-items:center;justify-content:space-between;margin-top:auto}
+    .price{font-weight:800}
+    .add{background:linear-gradient(90deg,var(--primary),#4cc9f0);color:#fff;padding:8px 12px;border-radius:10px;text-decoration:none}
+
+    /* Featured creams row */
+    .creams{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:40px 0}
+    .cream-card{display:flex;gap:14px;align-items:center;padding:18px;border-radius:12px;background:linear-gradient(135deg,#fff,#fff);box-shadow:var(--card-shadow)}
+    .cream-card img{width:84px;height:84px;border-radius:10px;object-fit:cover}
+
+    /* Footer */
+    footer.site-footer{margin-top:48px;padding:36px 0;background:linear-gradient(180deg,#fff,#fafcff);border-top:1px solid #eef2f7}
+    .foot-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+    .small{font-size:0.9rem;color:#556}
+
+    /* Mini cart */
+    .mini-cart{position:fixed;right:20px;bottom:20px;background:linear-gradient(90deg,var(--accent1),#ffb3c9);padding:12px 16px;border-radius:999px;color:#fff;box-shadow:0 10px 30px rgba(255,90,130,0.18);font-weight:700}
+
+    /* Responsive */
+    @media(max-width:1100px){.grid{grid-template-columns:repeat(3,1fr)} .hero{grid-template-columns:1fr 360px}}
+    @media(max-width:880px){.grid{grid-template-columns:repeat(2,1fr)} .hero{grid-template-columns:1fr} .hero-right{order:2}}
+    @media(max-width:600px){.grid{grid-template-columns:1fr} .foot-grid{grid-template-columns:1fr} .hero{padding:20px 0}}
+
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#">
+      <h1>Bismillah Boutique</h1>
+      </a>
+      <nav class="nav">
+        <a href="#home">Home</a>
+        <a href="#shop">Shop</a>
+        <a href="#creams">Creams</a>
+        <a href="#contact" class="cta">Contact</a>
+      </nav>
+      <div style="display:flex;align-items:center;gap:12px">
+        <div class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M21 21l-4.35-4.35" stroke="#9aa6b2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="11" cy="11" r="6" stroke="#9aa6b2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><input placeholder="Search for bras, panties, creams..."/></div>
+        <a class="btn ghost" href="#cart">Cart</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="home">
+    <section class="hero">
+      <div class="hero-left">
+        <div class="kicker">Premium · Womenswear · Beauty</div>
+        <h2>Beautiful lingerie & skincare — curated for you</h2>
+        <p class="lead">Laam-inspired clean styling with Zen AI's signature gradient touch. Shop bras, panties, sleepwear, and premium creams — fast delivery across Pakistan.</p>
+        <div class="hero-cta">
+          <a class="btn primary" href="#shop">Start Shopping</a>
+          <a class="btn" href="#creams">Shop Creams</a>
+        </div>
+
+        <div class="categories" style="margin-top:22px">
+          <div class="cat">Bras</div>
+          <div class="cat">Panties</div>
+          <div class="cat">Sleepwear</div>
+          <div class="cat">Creams & Skincare</div>
+        </div>
+
+        <div style="display:flex;gap:18px;margin-top:18px">
+          <div style="background:#fff;padding:12px;border-radius:12px;box-shadow:var(--card-shadow)">
+            <div style="font-size:1.1rem;font-weight:800">98%</div>
+            <div class="small">Customer satisfaction</div>
+          </div>
+          <div style="background:#fff;padding:12px;border-radius:12px;box-shadow:var(--card-shadow)">
+            <div style="font-size:1.1rem;font-weight:800">Fast</div>
+            <div class="small">Nationwide delivery</div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="hero-right">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+          <div style="font-weight:800">New Arrivals</div>
+          <div class="small">Free returns · Cash on delivery</div>
+        </div>
+        <div class="feature">
+          <img src="Fine Quality Dhanak.jpeg" alt="product">
+          <div>
+            <div style="font-weight:800">Front Full Embroidery</div>
+            <div class="small">Dupatta Digital - Printed woolen shawl</div>
+            <div style="margin-top:10px;font-weight:700;color:var(--primary)">PKR 4,500</div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Products -->
+    <section id="shop" class="products">
+      <h3 style="margin-bottom:12px;font-weight:800">Top Picks</h3>
+      <div class="grid">
+        <!-- Product 1 -->
+        <div class="card">
+          <div class="product-media"><img src="Khadar Shirts khadar back khadar shawl Trouser.jpeg" alt="bra"></div>
+          <div class="product-title">Baroque HEAVY EMBROIDERED WITH CUTWORK BORDERS DIGITAL PRINTED ORGANZA</div>
+          <div class="product-sub">ORGANZA EMBROIDERED SHIRT FRONT HEAVY EMBROIDERED CUTWORK BORDERS </div>
+          <div class="price-row">
+            <div class="price">PKR 5,500</div>
+            <a class="add" href="#">Add</a>
+          </div>
+        </div>
+
+        <!-- Product 2 -->
+        <div class="card">
+          <div class="product-media"><img src="LULUSAR Unstitch Replica.jpeg" alt="panty"></div>
+          <div class="product-title">Fabric-SILK Suit With NET Dupatta Neck HEAVYLY Stone work</div>
+          <div class="product-sub">DUPATTA STONE SPREAD ALLL OVER ATTACHED LACE 4 SIDE</div>
+          <div class="price-row">
+            <div class="price">PKR 5,000</div>
+            <a class="add" href="#">Add</a>
+          </div>
+        </div>
+
+        <!-- Product 3 -->
+        <div class="card">
+          <div class="product-media"><img src="BRAND…AFSANAH Unstitch Replica.jpeg" alt="sleepwear"></div>
+          <div class="product-title">FABRIC SWISS LAWN Suit With SILK Dupatta</div>
+          <div class="product-sub">WORK DIGITAL PRINT</div>
+          <div class="price-row">
+            <div class="price">PKR 4,300</div>
+            <a class="add" href="#">Add</a>
+          </div>
+        </div>
+
+        <!-- Product 4 -->
+        <div class="card">
+          <div class="product-media"><img src="https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=900&q=60" alt="set"></div>
+          <div class="product-title">Lingerie Set - Rose</div>
+          <div class="product-sub">Matching bra & panty</div>
+          <div class="price-row">
+            <div class="price">PKR 6,200</div>
+            <a class="add" href="#">Add</a>
+          </div>
+        </div>
+
+        <!-- Product 5 -->
+        <div class="card">
+          <div class="product-media"><img src="https://images.unsplash.com/photo-1520975914543-9a290e7a6e77?auto=format&fit=crop&w=900&q=60" alt="bralette"></div>
+          <div class="product-title">Lace Bralette</div>
+          <div class="product-sub">Light support</div>
+          <div class="price-row">
+            <div class="price">PKR 2,900</div>
+            <a class="add" href="#">Add</a>
+          </div>
+        </div>
+
+        <!-- Product 6 -->
+        <div class="card">
+          <div class="product-media"><img src="https://images.unsplash.com/photo-1592878849129-4f7fbf21f0f6?auto=format&fit=crop&w=900&q=60" alt="brief"></div>
+          <div class="product-title">Seamless Briefs</div>
+          <div class="product-sub">Invisible under clothes</div>
+          <div class="price-row">
+            <div class="price">PKR 1,100</div>
+            <a class="add" href="#">Add</a>
+          </div>
+        </div>
+
+        <!-- Product 7 -->
+        <div class="card">
+          <div class="product-media"><img src="https://images.unsplash.com/photo-1520975682262-1a4b6b2c5d9f?auto=format&fit=crop&w=900&q=60" alt="corset"></div>
+          <div class="product-title">Shaping Corset</div>
+          <div class="product-sub">Firm support</div>
+          <div class="price-row">
+            <div class="price">PKR 7,500</div>
+            <a class="add" href="#">Add</a>
+          </div>
+        </div>
+
+        <!-- Product 8 -->
+        <div class="card">
+          <div class="product-media"><img src="https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=900&q=60" alt="set2"></div>
+          <div class="product-title">Strappy Set</div>
+          <div class="product-sub">Evening wear</div>
+          <div class="price-row">
+            <div class="price">PKR 5,100</div>
+            <a class="add" href="#">Add</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Creams / Skincare -->
+    <section id="creams">
+      <h3 style="font-weight:800;margin-bottom:12px">Featured Creams</h3>
+      <div class="creams">
+        <div class="cream-card">
+          <img src="https://images.unsplash.com/photo-1585386959984-a4155221f1f6?auto=format&fit=crop&w=600&q=60" alt="cream">
+          <div>
+            <div style="font-weight:800">Glow Moisturizer</div>
+            <div class="small">Hydrating day cream · 50ml</div>
+            <div style="margin-top:8px;font-weight:700">PKR 2,200</div>
+          </div>
+        </div>
+
+        <div class="cream-card">
+          <img src="https://images.unsplash.com/photo-1594369426322-7a7a6b3f7b2b?auto=format&fit=crop&w=600&q=60" alt="cream">
+          <div>
+            <div style="font-weight:800">Night Repair Cream</div>
+            <div class="small">Repair & firm · 40ml</div>
+            <div style="margin-top:8px;font-weight:700">PKR 2,800</div>
+          </div>
+        </div>
+
+        <div class="cream-card">
+          <img src="https://images.unsplash.com/photo-1601004890684-d8cbf643f5f2?auto=format&fit=crop&w=600&q=60" alt="cream">
+          <div>
+            <div style="font-weight:800">Brightening Serum</div>
+            <div class="small">Vitamin C · 30ml</div>
+            <div style="margin-top:8px;font-weight:700">PKR 3,400</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="mini-cart">View Cart</div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="foot-grid">
+        <div>
+          <h4 style="margin-bottom:8px">Zen AI Boutique</h4>
+          <div class="small">Clean, premium e-commerce demo inspired by LAAM.pk with a soft gradient touch.</div>
+        </div>
+        <div>
+          <h5 style="margin-bottom:8px">Shop</h5>
+          <div class="small">Bras · Panties · Sleepwear · Creams</div>
+        </div>
+        <div>
+          <h5 style="margin-bottom:8px">Customer Care</h5>
+          <div class="small">Help Center · Shipping · Returns</div>
+        </div>
+        <div>
+          <h5 style="margin-bottom:8px">Contact</h5>
+          <div class="small">+92 306 755 1024<br><a href="mailto:zenaisolution@gmail.com">zenaisolution@gmail.com</a></div>
+        </div>
+      </div>
+      <hr style="margin:24px 0;border-color:#eef2f7">
+      <div style="text-align:center;color:#99a;">© 2025 Zen AI Boutique. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <script>
+    // Simple add-to-cart + demo interactions
+    document.querySelectorAll('.add').forEach(btn=>{
+      btn.addEventListener('click', e=>{
+        e.preventDefault();
+        const parent = btn.closest('.card');
+        const title = parent.querySelector('.product-title').textContent;
+        const price = parent.querySelector('.price').textContent;
+        alert(title + ' added to cart — ' + price);
+      })
+    })
+  </script>
+</body>
+</html>
